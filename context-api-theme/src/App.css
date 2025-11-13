@@ -1,0 +1,153 @@
+/* Common layout */
+.app {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  transition: background 0.3s ease, color 0.3s ease;
+  font-family: "Poppins", sans-serif;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+  margin-left: 500px;
+}
+
+/* Light background */
+.app.light {
+  background-color: #f4f6fb;
+  color: #000;
+}
+
+/* Dark background */
+.app.dark {
+  background-color: #111827;
+  color: #fff;
+}
+
+/* Theme toggle button - placed at top-right of the page */
+.theme-toggle {
+  position: fixed; /* fixed to the viewport so it's always top-right */
+  top: 20px;
+  right: 30px;
+  font-size: 26px;
+  cursor: pointer;
+  transition: 0.3s;
+  z-index: 999;
+}
+
+/* Login box */
+.login-box {
+  width: 340px;
+  padding: 30px;
+  border-radius: 12px;
+  transition: background 0.3s ease, box-shadow 0.3s ease;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+  position: relative;
+  z-index: 2;
+  margin: auto; /* ensure it centers inside the flex container */
+}
+
+/* Light theme form */
+.login-box.light {
+  background-color: #fff;
+  color: #000;
+}
+
+/* Dark theme form */
+.login-box.dark {
+  background-color: #1f2937;
+  color: #fff;
+}
+
+/* Ensure form stays centered inside the login box */
+form {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: stretch;
+  height: 100%;
+}
+
+/* Labels */
+label {
+  margin-top: 10px;
+  font-weight: 500;
+}
+
+/* Input fields */
+input {
+  margin-top: 5px;
+  padding: 10px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  outline: none;
+  font-size: 14px;
+}
+
+input:focus {
+  border-color: #3b82f6;
+}
+
+/* Buttons */
+.login-btn {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.login-btn:hover {
+  background-color: #2563eb;
+}
+
+.create-btn {
+  margin-top: 10px;
+  padding: 10px;
+  background-color: #10b981;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+.create-btn:hover {
+  background-color: #059669;
+}
+
+/* Divider text */
+.or {
+  text-align: center;
+  margin: 10px 0;
+  font-weight: 500;
+}
+
+/* Optional: Subtle background shape behind form */
+.background-shape {
+  position: absolute;
+  width: 500px;
+  height: 500px;
+  background-color: #dbeafe;
+  border-radius: 50% 40% 60% 30% / 50% 60% 40% 50%;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Small screens: reduce background shape and box width */
+@media (max-width: 420px) {
+  .background-shape {
+    width: 320px;
+    height: 320px;
+  }
+  .login-box {
+    width: 100%;
+    padding: 20px;
+    box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+  }
+}
